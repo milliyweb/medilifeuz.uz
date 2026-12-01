@@ -1,5 +1,8 @@
 # Requested work
 
+- [x] Restrict visitor recording, IP groups and history to verified medilife.cloud/www requests; exclude legacy unattributed logs, preview traffic, unknown IPs and identifiable bots. Eleven tests passed, database attribution/grants checked, authenticated admin empty-state/search/refresh and mobile checked; no synthetic live visits added.
+- [ ] Verify a real medilife.cloud visit through to admin IP history after publishing this version; blocked on publication and a real visitor, because the current live version does not record the source hostname.
+
 - [x] Finish visitor/order metadata verification and add once-per-new-IP welcome fireworks plus 20 kinds of continuous medical/delivery icon rain; desktop/mobile, reload, reduced motion and atomic concurrent IP claims passed. Published edge-IP readback still requires publishing this version.
 
 - [x] Add private order IP/device metadata and automatic visitor logging, with admin IP grouping and paginated visit history; signed-out access denial, authenticated admin history and order metadata readback passed.

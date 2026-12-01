@@ -22,7 +22,7 @@ function Pager({ page, total, change }: { page: number; total: number; change: (
 function History({ group }: { group: VisitorGroup }) {
   const [page, setPage] = useState(0);
   const history = useServerFn(adminVisitorHistory);
-  const query = useQuery({ queryKey: ['admin-visitor-history', group.ip_address, page], queryFn: () => history({ data: { ip: group.ip_address, page } }) });
+  const query = useQuery({ queryKey: ['admin-visitor-history', 'medilife.cloud', group.ip_address, page], queryFn: () => history({ data: { ip: group.ip_address, page } }), refetchInterval: 30000 });
   if (query.isPending) return <AppLoading />;
   if (query.isError) return <p className="text-destructive">Kirish tarixi olinmadi.</p>;
   return <>
@@ -42,16 +42,17 @@ export function VisitorsAdmin() {
   const [page, setPage] = useState(0);
   const [selected, setSelected] = useState<VisitorGroup | null>(null);
   const groups = useServerFn(adminVisitorGroups);
-  const query = useQuery({ queryKey: ['admin-visitor-groups', search, page], queryFn: () => groups({ data: { search, page } }) });
+  const query = useQuery({ queryKey: ['admin-visitor-groups', 'medilife.cloud', search, page], queryFn: () => groups({ data: { search, page } }), refetchInterval: 30000 });
   return <section className="space-y-4">
     <div className="flex flex-wrap items-center justify-between gap-3">
-      <h2 className="text-xl font-semibold">Kirishlar</h2>
+      <h2 className="text-xl font-semibold">medilife.cloud · Kirishlar</h2>
       <div className="flex items-center gap-2">
         <Input className="w-full sm:w-64" aria-label="IP qidirish" placeholder="IP qidirish" value={search} maxLength={64} onChange={e => { setSearch(e.target.value); setPage(0); }} />
         <Button variant="outline" size="icon" title="Yangilash" aria-label="Yangilash" disabled={query.isFetching} onClick={() => void query.refetch()}><RefreshCw className="h-4 w-4" /></Button>
       </div>
     </div>
     <p className="text-sm text-muted-foreground">Bir IP orqali bir nechta odam kirishi mumkin. Qurilma turi brauzer ma’lumotiga asoslangan.</p>
+    <p className="text-sm text-muted-foreground">Manbasi aniqlanmagan eski kirishlar hisobga olinmagan.</p>
     {query.isPending ? <AppLoading /> : query.isError ? <p className="text-destructive">Kirishlar olinmadi.</p> : <>
       <div className="overflow-x-auto border-y border-border">
         <table className="w-full text-left text-sm">
@@ -62,7 +63,7 @@ export function VisitorsAdmin() {
             <td className="p-3 tabular-nums">{group.visits}</td><td className="p-3 whitespace-nowrap">{time(group.last_seen)}</td>
           </tr>)}</tbody>
         </table>
-        {!query.data.rows.length && <p className="py-8 text-center text-muted-foreground">Kirishlar topilmadi.</p>}
+        {!query.data.rows.length && <p className="py-8 text-center text-muted-foreground">{search ? 'Kirishlar topilmadi.' : 'medilife.cloud uchun tasdiqlangan kirishlar hali qayd etilmagan.'}</p>}
       </div>
       <Pager page={page} total={query.data.total} change={setPage} />
     </>}

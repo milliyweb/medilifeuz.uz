@@ -21,6 +21,26 @@ export const VisitSchema = z.object({
   path: z.enum(['/', '/dorilar', '/filiallar', '/yangiliklar', '/savatcha', '/doktor-korigi', '/login', '/admin']),
 });
 
+export const VISITOR_SITE_HOSTS = ['medilife.cloud', 'www.medilife.cloud'] as const;
+
+/** Attribute only requests received on the real site, never forwarded host claims. */
+export function visitorSiteHost(requestUrl: string): string | null {
+  try {
+    const url = new URL(requestUrl);
+    return url.protocol === 'https:' && VISITOR_SITE_HOSTS.some(host => host === url.hostname)
+      ? url.hostname : null;
+  } catch { return null; }
+}
+
+export function eligibleVisitor(requestUrl: string, headers: Headers, trustedEdge: boolean, path: string) {
+  const hostname = visitorSiteHost(requestUrl);
+  const metadata = requestMetadata(headers, trustedEdge);
+  const ua = headers.get('user-agent') ?? '';
+  if (!trustedEdge || !hostname || !metadata.ip_address || path === '/admin' ||
+      !ua || /bot\b|crawler|spider|headless|lighthouse|facebookexternalhit|curl\//i.test(ua)) return null;
+  return { ...metadata, hostname };
+}
+
 export type VisitorGroup = {
   ip_address: string | null; visits: number; first_seen: string; last_seen: string;
   device: string; browser: string; os: string;

@@ -778,6 +778,7 @@ export type Database = {
           browser: string
           created_at: string
           device: string
+          hostname: string | null
           id: string
           ip_address: unknown
           os: string
@@ -788,6 +789,7 @@ export type Database = {
           browser?: string
           created_at?: string
           device?: string
+          hostname?: string | null
           id?: string
           ip_address?: unknown
           os?: string
@@ -797,6 +799,7 @@ export type Database = {
           browser?: string
           created_at?: string
           device?: string
+          hostname?: string | null
           id?: string
           ip_address?: unknown
           os?: string
