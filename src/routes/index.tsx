@@ -7,7 +7,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { RandomMedicines } from "@/components/RandomMedicines";
 import { Button } from "@/components/ui/button";
 import { AiListSearch } from "@/components/AiListSearch";
-import logo from "@/assets/medilife-logo.jpg";
+import homeImage from "@/assets/medilife-home.png.asset.json";
 import { AppLoading } from "@/components/AppLoading";
 
 export const Route = createFileRoute("/")({
@@ -102,7 +102,7 @@ function Home() {
         <div className="flex w-full justify-center">
           <div className="relative mx-auto max-w-full float-slow">
             <div className="absolute inset-0 gradient-primary rounded-full blur-3xl glow-pulse" />
-            <img src={logo} alt="MediLife" className="relative mx-auto block w-64 h-64 sm:w-80 sm:h-80 md:w-[420px] md:h-[420px] lg:w-[480px] lg:h-[480px] max-w-full object-cover rounded-3xl shadow-2xl" />
+            <img src={homeImage.url} alt="MediLife" width={360} height={349} fetchPriority="high" className="relative mx-auto block w-64 h-64 sm:w-80 sm:h-80 md:w-[420px] md:h-[420px] lg:w-[480px] lg:h-[480px] max-w-full object-contain rounded-3xl shadow-2xl" />
           </div>
         </div>
       </section>

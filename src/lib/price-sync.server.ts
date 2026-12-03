@@ -1,5 +1,6 @@
 import * as XLSX from "xlsx";
 import { normalizeSearch } from "./search";
+import { priceSourceUrl, boundedPriceResponse } from "./price-sync-policy";
 
 export type SyncKey = { location: "header" | "query"; name: string; value: string };
 export type SyncSettings = {
@@ -31,15 +32,16 @@ function findArray(v: any, depth = 0): any[] | null {
 /** Manbadan jadval: birinchi qator sarlavha, qolganlari ma'lumot. */
 async function fetchTable(s: SyncSettings): Promise<{ headers: string[]; rows: any[][] }> {
   if (!s.source_url) throw new Error("Manba URL kiritilmagan");
-  const url = new URL(s.source_url);
+  const url = priceSourceUrl(s.source_url);
   const headers = new Headers();
   for (const k of s.keys ?? []) {
     if (!k.name) continue;
     if (k.location === "query") url.searchParams.set(k.name, k.value); else headers.set(k.name, k.value);
   }
-  const res = await fetch(url, { method: s.http_method === "POST" ? "POST" : "GET", headers });
-  if (!res.ok) throw new Error(`Manba javobi ${res.status}: ${(await res.text()).slice(0, 200)}`);
-  const buf = new Uint8Array(await res.arrayBuffer());
+  const res = await fetch(url, { method: s.http_method === "POST" ? "POST" : "GET", headers, redirect: "manual", signal: AbortSignal.timeout(30_000) });
+  if (res.status >= 300 && res.status < 400) throw new Error('Manba boshqa manzilga yo‘naltirdi; yakuniy HTTPS manzilni kiriting');
+  if (!res.ok) throw new Error(`Manba javobi ${res.status}`);
+  const buf = await boundedPriceResponse(res);
   const text = new TextDecoder().decode(buf).trim();
   const hr = Math.max(1, s.header_row || 1);
   if (text.startsWith("{") || text.startsWith("[")) {
@@ -123,7 +125,10 @@ export async function runPriceSync(): Promise<string> {
     }
     status = `OK: manbada ${src.size} ta, mos kelgan ${matched} ta, yangilangan ${updated} ta`;
   } catch (e: any) {
-    status = `Xato: ${e?.message ?? e}`;
+    let message = String(e?.message ?? 'Manbani o‘qib bo‘lmadi');
+    for (const key of s.keys ?? []) if (key.value) message = message.split(key.value).join('[maxfiy]');
+    if (s.source_url) message = message.split(s.source_url).join('[manba]');
+    status = `Xato: ${message.slice(0, 300)}`;
   }
   await db.from("price_sync_settings").update({ last_run_at: new Date().toISOString(), last_status: status }).eq("id", 1);
   return status;

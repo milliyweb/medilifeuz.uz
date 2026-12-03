@@ -7,10 +7,11 @@ import { eligibleVisitor, visitorSiteHost, VISITOR_SITE_HOSTS, VisitSchema, type
 export const adminOrdersWithMetadata = createServerFn({ method: 'POST' })
   .middleware([requireAdminPanel])
   .handler(async () => {
+    setResponseHeader('Cache-Control', 'no-store');
     const { supabaseAdmin } = await import('@/integrations/supabase/client.server');
     const { data, error } = await supabaseAdmin.from('orders')
       .select('*, order_items(*), order_request_metadata(ip_address, device, browser, os)')
-      .order('created_at', { ascending: false });
+      .order('created_at', { ascending: false }).limit(1000);
     if (error) throw new Error('Buyurtmalar olinmadi');
     return (data ?? []).map(order => ({
       ...order,

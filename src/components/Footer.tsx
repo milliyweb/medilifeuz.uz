@@ -1,7 +1,7 @@
 import { useNavigate } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 import { Phone, Instagram, Send } from "lucide-react";
-import logo from "@/assets/medilife-logo.jpg";
+import logo from "@/assets/medilife-mark.png.asset.json";
 
 export function Footer() {
   const { t } = useTranslation();
@@ -18,7 +18,7 @@ export function Footer() {
       <div className="container mx-auto px-4 py-10 grid gap-8 md:grid-cols-3">
         <div>
           <div className="flex items-center gap-2 mb-3">
-            <img src={logo} alt="MediLife" className="h-10 w-10 rounded-md object-cover" />
+            <img src={logo.url} alt="MediLife" width={45} height={45} className="h-10 w-10 rounded-md object-contain" />
             <span className="font-bold text-xl text-primary">MediLife</span>
           </div>
           <p className="text-sm text-muted-foreground">{t("footer.tagline")}</p>

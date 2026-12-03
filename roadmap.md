@@ -1,5 +1,9 @@
 # Requested work
 
+- [x] Replace the home image and header/footer logo with the uploaded images; desktop/mobile loaded and inspected, no horizontal overflow.
+- [x] Harden admin login: dedicated saved credentials, no source-code fallbacks, signed-token validation and persistent 10-attempt/15-minute throttling. Private visitor/settings grants checked; real admin login/read/refresh and unsigned replay denial passed.
+- [x] Harden external price-sync fetches: HTTPS-only public domains, no credential redirects, 30-second timeout, 20 MB response limit, and secret-redacted status messages; source-policy tests added.
+
 - [x] Restrict visitor recording, IP groups and history to verified medilife.cloud/www requests; exclude legacy unattributed logs, preview traffic, unknown IPs and identifiable bots. Eleven tests passed, database attribution/grants checked, authenticated admin empty-state/search/refresh and mobile checked; no synthetic live visits added.
 - [ ] Verify a real medilife.cloud visit through to admin IP history after publishing this version; blocked on publication and a real visitor, because the current live version does not record the source hostname.
 

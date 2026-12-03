@@ -14,6 +14,25 @@ export type Database = {
   }
   public: {
     Tables: {
+      admin_login_limits: {
+        Row: {
+          attempts: number
+          source_hash: string
+          window_started_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          attempts?: number
+          source_hash: string
+          window_started_at?: string
+        }
+        Update: {
+          attempts?: number
+          source_hash?: string
+          window_started_at?: string
+        }
+        Relationships: []
+      }
       bot_group_sessions: {
         Row: {
           chat_id: number
@@ -831,6 +850,10 @@ export type Database = {
       admin_visitor_ip_groups: {
         Args: { p_page?: number; p_search?: string }
         Returns: Json
+      }
+      claim_admin_login_attempt: {
+        Args: { p_source_hash: string }
+        Returns: boolean
       }
       claim_visitor_welcome: { Args: { p_ip: unknown }; Returns: boolean }
       has_role: {

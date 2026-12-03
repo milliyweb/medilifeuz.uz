@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 import { Moon, Sun, ShoppingCart, Menu, X } from "lucide-react";
-import logo from "@/assets/medilife-logo.jpg";
+import logo from "@/assets/medilife-mark.png.asset.json";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { useCart } from "@/hooks/use-cart";
@@ -32,7 +32,7 @@ export function Header() {
     <header className="sticky top-0 z-40 w-full max-w-[100vw] border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/80">
       <div className="container mx-auto grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2 px-3 h-16 md:flex">
         <Link to="/" className="flex min-w-0 items-center gap-2 md:mr-auto">
-          <img src={logo} alt="MediLife" className="h-9 w-9 shrink-0 rounded-md object-cover" />
+          <img src={logo.url} alt="MediLife" width={45} height={45} className="h-9 w-9 shrink-0 rounded-md object-contain" />
           <span className="truncate font-bold text-lg sm:text-xl text-primary">MediLife</span>
         </Link>
 
