@@ -7,7 +7,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { RandomMedicines } from "@/components/RandomMedicines";
 import { Button } from "@/components/ui/button";
 import { AiListSearch } from "@/components/AiListSearch";
-import homeImage from "@/assets/medilife-home.png.asset.json";
+import homeImage from "@/assets/medilife-heart.png.asset.json";
 import { AppLoading } from "@/components/AppLoading";
 
 export const Route = createFileRoute("/")({

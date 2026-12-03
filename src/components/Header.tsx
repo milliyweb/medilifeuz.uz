@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 import { Moon, Sun, ShoppingCart, Menu, X } from "lucide-react";
-import logo from "@/assets/medilife-mark.png.asset.json";
+import logo from "@/assets/medilife-heart.png.asset.json";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { useCart } from "@/hooks/use-cart";
