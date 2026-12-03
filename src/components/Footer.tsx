@@ -1,7 +1,7 @@
 import { useNavigate } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 import { Phone, Instagram, Send } from "lucide-react";
-import logo from "@/assets/medilife-heart.png.asset.json";
+import logo from "@/assets/medilife-heart-glossy.png.asset.json";
 
 export function Footer() {
   const { t } = useTranslation();
