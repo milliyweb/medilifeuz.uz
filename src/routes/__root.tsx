@@ -22,6 +22,7 @@ import { VisitorTracker } from "@/components/VisitorTracker";
 import { AmbientEffects } from "@/components/AmbientEffects";
 import { AppLoading, GlobalLoading } from "@/components/AppLoading";
 import { OperatorDeliveryProvider } from "@/components/OperatorDelivery";
+import { FloatingContact } from "@/components/FloatingContact";
 
 import { syncClientLanguage } from "@/lib/i18n";
 
@@ -141,6 +142,7 @@ function RootComponent() {
             </main>
             <Footer />
           </div>
+          <FloatingContact />
           <PresenceTracker />
           <VisitorTracker />
           <AdminHotkey />

@@ -1,5 +1,7 @@
 # Requested work
 
+- [x] Add fixed bottom-right call (+998 95 746 11 11) and Telegram contact buttons using the footer links; desktop/mobile visibility and Telegram opening verified without runtime errors.
+
 - [x] Replace the home image and header/footer logo with the uploaded images; desktop/mobile loaded and inspected, no horizontal overflow.
 - [x] Harden admin login: dedicated saved credentials, no source-code fallbacks, signed-token validation and persistent 10-attempt/15-minute throttling. Private visitor/settings grants checked; real admin login/read/refresh and unsigned replay denial passed.
 - [x] Harden external price-sync fetches: HTTPS-only public domains, no credential redirects, 30-second timeout, 20 MB response limit, and secret-redacted status messages; source-policy tests added.
