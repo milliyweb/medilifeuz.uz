@@ -17,8 +17,8 @@ export function Footer() {
     <footer className="border-t bg-card mt-16">
       <div className="container mx-auto px-4 py-10 grid gap-8 md:grid-cols-3">
         <div>
-          <div className="flex items-center gap-2 mb-3">
-            <img src={logo.url} alt="MediLife" width={45} height={45} className="h-10 w-10 rounded-md object-contain" />
+          <div className="flex items-center gap-2 mb-3 bg-transparent">
+            <img src={logo.url} alt="MediLife" width={45} height={45} className="h-10 w-10 bg-transparent object-contain" />
             <span className="font-bold text-xl text-primary">MediLife</span>
           </div>
           <p className="text-sm text-muted-foreground">{t("footer.tagline")}</p>

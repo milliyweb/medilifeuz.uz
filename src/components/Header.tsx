@@ -31,8 +31,8 @@ export function Header() {
   return (
     <header className="sticky top-0 z-40 w-full max-w-[100vw] border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/80">
       <div className="container mx-auto grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2 px-3 h-16 md:flex">
-        <Link to="/" className="flex min-w-0 items-center gap-2 md:mr-auto">
-          <img src={logo.url} alt="MediLife" width={45} height={45} className="h-9 w-9 shrink-0 rounded-md object-contain" />
+        <Link to="/" className="flex min-w-0 items-center gap-2 bg-transparent md:mr-auto">
+          <img src={logo.url} alt="MediLife" width={45} height={45} className="h-9 w-9 shrink-0 bg-transparent object-contain" />
           <span className="truncate font-bold text-lg sm:text-xl text-primary">MediLife</span>
         </Link>
 

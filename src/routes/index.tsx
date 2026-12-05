@@ -99,10 +99,9 @@ function Home() {
             <Link to="/filiallar"><Button size="lg" variant="outline" className="lift-hover">{t("nav.branches")}</Button></Link>
           </div>
         </div>
-        <div className="flex w-full justify-center">
-          <div className="relative mx-auto max-w-full float-slow">
-            <div className="absolute inset-0 gradient-primary rounded-full blur-3xl glow-pulse" />
-            <img src={homeImage.url} alt="MediLife" width={360} height={349} fetchPriority="high" className="relative mx-auto block w-64 h-64 sm:w-80 sm:h-80 md:w-[420px] md:h-[420px] lg:w-[480px] lg:h-[480px] max-w-full object-contain rounded-3xl shadow-2xl" />
+        <div className="flex w-full justify-center bg-transparent">
+          <div className="relative mx-auto max-w-full bg-transparent float-slow">
+            <img src={homeImage.url} alt="MediLife" width={360} height={349} fetchPriority="high" className="relative mx-auto block w-64 h-64 sm:w-80 sm:h-80 md:w-[420px] md:h-[420px] lg:w-[480px] lg:h-[480px] max-w-full bg-transparent object-contain" />
           </div>
         </div>
       </section>
